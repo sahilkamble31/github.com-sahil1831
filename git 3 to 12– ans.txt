@@ -1,0 +1,1387 @@
+PRACTICAL 3 – BITBUCKET REPOSITORY AND PULL REQUEST
+Slip questions covered: Page 5, 6, 8, 9, 13, 14 and 15.
+atlassian.com
+
+
+Step 1. Create repository
+Open Bitbucket.
+
+Create repository: 
+
+Repository name: DevOpsBitbucket
+Access: Private or Public
+
+Step 2. Clone repository using CMD
+cd %USERPROFILE%\Desktop
+git clone https://bitbucket.org/USERNAME/DevOpsBitbucket.git
+
+cd DevOpsBitbucket
+
+
+Expected:
+Cloning into 'DevOpsBitbucket'...
+
+Step 3. Create development branch
+git switch -c development
+
+
+Expected:
+Switched to a new branch 'development'
+
+
+Step 4. Create file
+notepad example.txt
+
+
+Write:
+This is my Bitbucket practical.
+
+
+Save and close.
+Step 5. Add and commit
+git add .
+git commit -m "Added example file"
+
+
+Step 6. Push development branch
+git push -u origin development
+
+
+Expected:
+[new branch] development -> development
+
+
+Step 7. Create Pull Request
+Now open Bitbucket website.
+1. Select your repository.
+2. Select Pull requests.
+3. Click Create pull request.
+4. Source: development.
+5. Destination: main.
+6. Add title: Merge development into main.
+7. Click Create pull request.
+8. Review and merge.
+Practical 3 completed
+Remember: A Pull Request is a request to merge changes from one branch into another branch.
+
+For GitLab, the equivalent is called a Merge Request.
+Other Bitbucket slip variations
+Slip asks	What to do
+Create README	notepad README.md
+Create branch	git switch -c development
+Push branch	git push -u origin development
+Update README	notepad README.md
+Create PR	Bitbucket website
+Merge PR	Click Merge
+Access control	Repository Settings → User access
+Invite collaborator	Enter their email and select Read/Write permission
+Access-control changes are performed on the Bitbucket website, not by Git commands.
+PRACTICAL 4 – MAVEN JAVA PROJECT
+13 Marks
+Slip questions covered: Page 4, 9, 16 and 22.
+
+Objective:
+- Create Java project using Maven.
+- Configure POM file.
+- Add dependencies.
+- Compile Java code.
+- Run tests.
+- Generate JAR file.
+slideshare.net
+
+
+Step 1. Check Java and Maven
+Open CMD:
+java -version
+
+
+mvn -version
+
+
+If both commands show version information, continue.
+Step 2. Create Maven project folders
+mkdir MavenProject
+cd MavenProject
+
+
+Create folders:
+mkdir src
+mkdir src\main
+mkdir src\main\java
+mkdir src\main\java\com
+mkdir src\main\java\com\example
+mkdir src\test
+mkdir src\test\java
+mkdir src\test\java\com
+mkdir src\test\java\com\example
+
+
+Step 3. Create pom.xml
+notepad pom.xml
+
+
+Paste this complete code:
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+ <modelVersion>4.0.0</modelVersion>
+
+ <groupId>com.example</groupId>
+ <artifactId>maven-demo</artifactId>
+ <version>1.0</version>
+
+ <properties>
+  <maven.compiler.source>17</maven.compiler.source>
+  <maven.compiler.target>17</maven.compiler.target>
+  <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  <junit.version>4.13.2</junit.version>
+ </properties>
+
+ <dependencies>
+  <dependency>
+   <groupId>junit</groupId>
+   <artifactId>junit</artifactId>
+   <version>${junit.version}</version>
+   <scope>test</scope>
+  </dependency>
+ </dependencies>
+
+ <build>
+  <plugins>
+   <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.13.0</version>
+   </plugin>
+  </plugins>
+ </build>
+
+</project>
+
+
+
+Save and close.
+Step 4. Create Java program
+notepad src\main\java\com\example\App.java
+
+
+Paste:
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello Maven!");
+        System.out.println("Welcome to DevOps Practical");
+    }
+}
+
+
+Save and close.
+Step 5. Create JUnit test
+notepad src\test\java\com\example\AppTest.java
+
+
+Paste:
+package com.example;
+
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class AppTest {
+
+    @Test
+    public void testAddition() {
+        assertEquals(10, 5 + 5);
+    }
+}
+
+
+Save and close.
+Step 6. Compile
+mvn compile
+
+
+Expected:
+[INFO] Scanning for projects...
+[INFO] Building maven-demo 1.0
+[INFO] BUILD SUCCESS
+
+
+Step 7. Run tests
+mvn test
+
+
+Expected:
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+
+
+Step 8. Package JAR
+mvn package
+
+
+Expected:
+[INFO] Building jar: target\maven-demo-1.0.jar
+[INFO] BUILD SUCCESS
+
+
+Step 9. Check generated JAR
+dir target
+
+
+Expected:
+maven-demo-1.0.jar
+
+
+Practical 4 completed
+Viva: What is POM?
+
+Answer: POM stands for Project Object Model. It is an XML file containing project information, dependencies and build configuration.
+PRACTICAL 5 – DOCKER AND CONTAINERIZATION
+13 Marks
+Slip questions covered: Page 2, 10, 11, 12 and 22.
+
+Objective:
+- Create HTML Hello World application.
+- Create Dockerfile.
+- Build Docker image.
+- Run container.
+- Access application through localhost:8080.
+- Stop and remove container.
+medium.com
+
+
+Step 1. Install Docker Desktop
+Download:
+Docker Desktop for WindowsInstall and start Docker Desktop. Complete any WSL 2 setup it requests, then restart if necessary.
+
+Open CMD:
+docker --version
+
+
+Expected:
+Docker version 2.x.x
+
+
+Check Docker engine:
+docker info
+
+
+If Docker is running, it will display system information.
+
+If you get an error saying it cannot connect to the Docker daemon, open Docker Desktop and wait until the engine is running.
+Step 2. Create Docker project
+mkdir DockerProject
+cd DockerProject
+
+
+Step 3. Create HTML file
+notepad index.html
+
+
+Paste:
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Practical</title>
+</head>
+<body>
+    <h1>Hello World!</h1>
+    <h2>Welcome to Docker</h2>
+    <p>My first Docker container.</p>
+</body>
+</html>
+
+
+Save and close.
+Step 4. Create Dockerfile
+Important: File name must be exactly Dockerfile, without .txt.
+notepad Dockerfile
+
+
+Paste:
+FROM nginx:latest
+
+COPY index.html /usr/share/nginx/html/index.html
+
+EXPOSE 80
+
+
+Save and close.
+
+If Notepad adds .txt, rename it:
+ren Dockerfile.txt Dockerfile
+
+
+Step 5. Build Docker image
+docker build -t mywebapp .
+
+
+Explanation:
+- docker build = Build image.
+- -t = Give image a name.
+- mywebapp = Image name.
+- . = Current folder.
+Expected output:
+[+] Building ...
+ => [internal] load build definition
+ => [internal] load metadata for nginx
+ => [1/2] FROM nginx
+ => [2/2] COPY index.html
+ => exporting to image
+
+
+Step 6. Check Docker image
+docker images
+
+
+Expected:
+REPOSITORY    TAG       IMAGE ID
+mywebapp      latest    abc123
+nginx         latest    def456
+
+
+Step 7. Run container
+docker run -d -p 8080:80 --name mycontainer mywebapp
+
+
+Explanation:
+Command	Meaning
+docker run	Run container
+-d	Background mode
+-p 8080:80	Host port 8080 to container port 80
+--name	Container name
+mywebapp	Image name
+Expected:
+a1b2c3d4e5f6...
+
+
+This is your container ID.
+Step 8. Check running container
+docker ps
+
+
+Expected:
+CONTAINER ID   IMAGE      PORTS
+a1b2c3d4       mywebapp   0.0.0.0:8080->80/tcp
+
+
+Step 9. Open application
+Open Chrome or Edge.
+
+Enter:
+Open Docker Web Application – localhost:8080Expected browser output:
+Hello World!
+Welcome to Docker
+
+My first Docker container.
+Website running
+
+You can also test from CMD:
+curl http://localhost:8080
+
+
+Expected:
+<!DOCTYPE html>
+<html>
+...
+<h1>Hello World!</h1>
+...
+</html>
+
+
+Step 10. Stop container
+docker stop mycontainer
+
+
+Expected:
+mycontainer
+
+
+Step 11. Remove container
+docker rm mycontainer
+
+
+Expected:
+mycontainer
+
+
+Practical 5 completed
+
+
+PRACTICAL 6 – JENKINS CI/CD WITH GIT AND LOCAL WEB SERVER
+13 Marks
+Slip questions covered: Page 3, 7, 8, 12, 13, 14, 16, 18, 20, 21, 23 and 24.
+
+Objective:
+- Install Jenkins.
+- Create a Git project.
+- Connect Jenkins with Git.
+- Build project automatically.
+- Deploy website to a local HTTP server.
+medium.com
+Step 1. Install Jenkins
+Download Jenkins:
+Jenkins DownloadFor Windows, use the Windows installer and configure it to run as a Windows service.
+
+After installation, open browser:
+Jenkins localhost:8080Unlock Jenkins using the initial administrator password.
+
+You can find that password in the file shown by the Jenkins setup wizard. The default Windows service installation usually stores it under the Jenkins home directory in secrets\initialAdminPassword.
+
+Install suggested plugins and create an administrator account.
+Step 2. Create web project
+Open CMD:
+mkdir JenkinsProject
+cd JenkinsProject
+Create HTML file:
+notepad index.html
+Paste:
+<html>
+<head>
+<title>Jenkins CI CD</title>
+</head>
+<body>
+<h1>Hello Jenkins!</h1>
+<p>Automatic Deployment Successful</p>
+</body>
+</html>
+Save and close.
+Step 3. Create Git repository
+git init
+git add .
+git commit -m "Initial Jenkins project"
+Create a GitHub repository named JenkinsProject without a README.
+
+Connect it:
+git branch -M main
+git remote add origin https://github.com/USERNAME/JenkinsProject.git
+git push -u origin main
+Step 4. Create Jenkins job
+Open:
+Jenkins Dashboard1. Click New Item.
+2. Enter name: MyFirstJob.
+3. Select Freestyle project.
+4. Click OK.
+5. Under Source Code Management select Git.
+6. Enter your GitHub repository URL.
+7. Select branch */main.
+Step 5. Configure build
+Scroll down to Build Steps.
+
+For Windows, select:
+
+Execute Windows batch command
+
+Do not select Execute shell, which is intended for Unix-like shell environments.
+
+Enter:
+echo Starting Jenkins Build
+echo Building Web Project
+dir
+echo Build Successful
+Click Save.
+Step 6. Run Jenkins job
+Click:
+
+Build Now
+
+Open Build History and click the latest build number.
+
+Click Console Output.
+
+Expected:
+Started by user
+Running as SYSTEM
+Building Web Project
+Build Successful
+Finished: SUCCESS
+Jenkins build successful
+Step 7. Deploy to local HTTP server
+For a simple Windows deployment, use a local IIS web server if it is installed and configured.
+
+Alternatively, install Apache through a Windows-compatible distribution.
+
+For IIS, enable the Web Server feature from Windows Features and ensure its default website is running.
+
+The default IIS web root is:
+C:\inetpub\wwwroot
+Test whether the folder exists:
+dir C:\inetpub\wwwroot
+Add another Jenkins build step:
+echo Deploying website
+copy /Y index.html C:\inetpub\wwwroot\index.html
+echo Deployment completed
+This command assumes the Jenkins job workspace contains index.html and the Jenkins service account has permission to write to the IIS web root.
+
+Run the job again.
+
+Expected:
+Deploying website
+        1 file(s) copied.
+Deployment completed
+Finished: SUCCESS
+Open:
+Test local IIS websiteYou should see your HTML page.
+
+Important: If you use Apache instead of IIS, change the deployment destination to the Apache document root.
+PRACTICAL 7 – JENKINS WEBHOOK AND AUTOMATIC DEPLOYMENT
+13 Marks
+Slip questions covered: Page 7, 13, 24 and 25.
+
+Objective:
+- Create CI using Webhook.
+- Connect GitHub and Jenkins.
+- Automatically trigger Jenkins when code is pushed.
+- Deploy project using Windows commands.
+articles.mergify.com
+Step 1. Open Jenkins
+Open JenkinsCreate a Freestyle project:
+Project Name: WebhookProject
+Step 2. Configure GitHub repository
+Under Source Code Management:
+
+Select Git.
+
+Repository URL:
+https://github.com/USERNAME/JenkinsProject.git
+Branch:
+*/main
+Step 3. Configure build trigger
+Scroll to Build Triggers.
+
+Select:
+GitHub hook trigger for GITScm polling
+Save.
+Step 4. Add Windows batch command
+Under Build Steps → Execute Windows batch command:
+echo Webhook Triggered
+echo Starting Automatic Build
+echo Checking Project Files
+dir
+echo CI Build Successful
+Save.
+Step 5. Configure GitHub webhook
+Open your GitHub repository.
+1. Click Settings.
+2. Select Webhooks.
+3. Click Add webhook.
+4. Payload URL:
+https://YOUR-PUBLIC-JENKINS-URL/github-webhook/
+5. Content type: application/json.
+6. Select Just the push event.
+7. Click Add webhook.
+Important Windows practical note: localhost:8080 is accessible only on your computer. GitHub's servers cannot directly reach your localhost. For a real webhook demonstration, Jenkins needs a publicly reachable HTTPS URL, such as through an appropriately configured secure tunnel. Never expose Jenkins without authentication and suitable security settings.
+Step 6. Test webhook
+Open CMD:
+cd JenkinsProject
+Edit the file:
+notepad index.html
+Add:
+<h2>Webhook Testing Successful</h2>
+Save.
+
+Run:
+git add .
+git commit -m "Webhook test update"
+git push origin main
+If your webhook is configured correctly, Jenkins should automatically start a new build.
+
+Expected Jenkins console:
+Started by GitHub push
+Building project
+Webhook Triggered
+Starting Automatic Build
+CI Build Successful
+Finished: SUCCESS
+Practical 7 completed
+Viva: What is a webhook?
+
+Answer: A webhook is a mechanism that sends an automatic HTTP notification to another application when a specific event occurs, such as a GitHub push.
+PRACTICAL 8 – CI/CD PIPELINE USING JENKINS AND LOCAL SERVER
+This is a combination of Practical 6 and 7.
+
+Objective: Fetch source code from GitHub, execute build commands and deploy the website.
+Step 1. Create project
+mkdir CICDProject
+cd CICDProject
+notepad index.html
+Write:
+<html>
+<body>
+<h1>CI CD Pipeline</h1>
+<p>Successfully deployed using Jenkins</p>
+</body>
+</html>
+Step 2. Push to GitHub
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/USERNAME/CICDProject.git
+git push -u origin main
+Step 3. Configure Jenkins
+Create a Freestyle job:
+Job Name: CICDPipeline
+Configure Git repository:
+https://github.com/USERNAME/CICDProject.git
+Branch:
+*/main
+Step 4. Add build commands
+Choose Execute Windows batch command:
+echo Starting CI CD Pipeline
+
+echo Step 1: Source Code Retrieved
+
+echo Step 2: Building Project
+
+dir
+
+echo Step 3: Deploying Website
+
+copy /Y index.html C:\inetpub\wwwroot\index.html
+
+echo Step 4: Deployment Completed
+Save and click Build Now.
+
+Expected:
+Starting CI CD Pipeline
+Step 1: Source Code Retrieved
+Step 2: Building Project
+Step 3: Deploying Website
+1 file(s) copied.
+Step 4: Deployment Completed
+Finished: SUCCESS
+Step 5. Verify deployment
+Open:
+Open deployed websiteExpected:
+CI CD Pipeline
+Successfully deployed using Jenkins.
+Deployment successful
+PRACTICAL 9 – IMPORTANT COMMANDS REVISION
+Ye commands tumhari almost saari Git, Maven aur Docker slips mein kaam aayenge.
+Git commands
+Command	Purpose
+git init	Initialize repository
+git status	Check status
+git add .	Stage all files
+"git commit -m ""message"""	Commit changes
+git log	Display history
+git diff	Display file differences
+git branch	Show branches
+git switch main	Switch branch
+git switch -c test	Create and switch branch
+git merge test	Merge branch
+git remote -v	Show remote
+git push	Upload changes
+git pull	Download and integrate changes
+git clone URL	Clone repository
+Maven commands
+Command	Purpose
+mvn -version	Check Maven
+mvn compile	Compile
+mvn test	Run tests
+mvn package	Create JAR
+mvn clean	Remove previous build
+mvn clean package	Clean and build
+Docker commands
+Command	Purpose
+docker --version	Check Docker
+docker images	List images
+docker ps	Running containers
+docker ps -a	All containers
+docker build -t app .	Build image
+docker run -d -p 8080:80 --name web app	Run container
+docker stop web	Stop container
+docker start web	Start stopped container
+docker rm web	Remove container
+docker rmi app	Remove image
+Jenkins commands
+Jenkins is mainly controlled through its web dashboard.
+
+For Windows service management, open CMD as Administrator:
+net start jenkins
+To stop:
+net stop jenkins
+PRACTICAL 10 – VIVA QUESTIONS AND ANSWERS
+These are useful for your 4-mark viva.
+Question	Simple answer
+What is DevOps?	Development + Operations
+What is Git?	Version control system
+What is GitHub?	Online Git repository hosting platform
+What is repository?	Storage location for project files
+What is commit?	Saving changes in Git history
+What is branch?	Separate line of development
+What is merge?	Combining branches
+What is push?	Uploading commits to remote
+What is pull?	Fetching and integrating remote changes
+What is Maven?	Java build automation tool
+What is POM?	Project Object Model
+What is dependency?	External library required by project
+What is JAR?	Java Archive file
+What is Docker?	Containerization platform
+What is Dockerfile?	Instructions to build an image
+What is Docker image?	Template used to create containers
+What is Docker container?	Running isolated application environment
+What is Jenkins?	Automation server
+What is CI?	Continuous Integration
+What is CD?	Continuous Delivery/Deployment
+What is webhook?	Automatic event notification
+What is deployment?	Releasing an application to an environment
+Your practical exam preparation checklist
+Preparation progress
+0/13
+[ ] Git init, add, commit and status
+[ ] Git log and diff
+[ ] GitHub push, pull and clone
+[ ] Git branch, merge and history
+[ ] Bitbucket/GitLab pull request
+[ ] Maven compile and test
+[ ] Maven package and JAR
+[ ] Dockerfile and image build
+[ ] Docker container and localhost:8080
+[ ] Jenkins job and console output
+[ ] Jenkins deployment to local server
+[ ] GitHub webhook and automatic build
+[ ] Viva questions
+My recommendation
+Don't try to memorize all commands at once. Practise one complete slip from beginning to end.
+
+Let's start with your actual Windows CMD.
+
+Open CMD and execute:
+git --version
+java -version
+mvn -version
+docker --version
+Send me a screenshot or copy the output here.
+
+I'll identify which software is ready and help you solve installation problems before moving to the practicals.
+
+I just installed git on windows so give me all slips command that run and output
+CS-613-MJP – All DevOps Practical Slips (Windows CMD Only)
+Namaskar dosto! 😄
+
+Since you have just installed Git on Windows, let's prepare your practical exam from the beginning.
+
+One important thing: Git is installed, but Maven, Docker and Jenkins are separate software. So we can execute all Git-based slips now. The other slips will require their respective installations before they can run successfully.
+
+I'll give you:
+- Exact CMD commands.
+- File creation using Notepad.
+- Expected output after every important command.
+- Step-by-step instructions for each slip.
+PART 1 – GIT PRACTICALS
+First, verify Git installation
+Open CMD:
+git --version
+Expected output:
+git version 2.x.x.windows.x
+Configure your Git identity:
+git config --global user.name "Sahil"
+git config --global user.email "your-email@gmail.com"
+Check:
+git config --list
+Expected:
+user.name=Sahil
+user.email=your-email@gmail.com
+Use your own email address.
+SLIP 1 – Create a simple project and perform Git operations
+13 Marks
+Objective: Create a project, initialize Git, add files to staging area and commit changes with a descriptive message.
+Step 1: Create project
+mkdir Slip1
+cd Slip1
+Step 2: Create a file
+notepad index.html
+Write this code:
+<html>
+<head>
+<title>My First Project</title>
+</head>
+<body>
+<h1>Hello World</h1>
+<p>Welcome to DevOps</p>
+</body>
+</html>
+Save and close Notepad.
+Step 3: Initialize repository
+git init
+Output:
+Initialized empty Git repository
+Step 4: Check status
+git status
+Output:
+Untracked files:
+    index.html
+
+nothing added to commit
+Step 5: Add file
+git add index.html
+Step 6: Commit
+git commit -m "Initial commit"
+Output:
+[master (root-commit) abc1234] Initial commit
+1 file changed
+create mode 100644 index.html
+Step 7: Display history
+git log --oneline
+Output:
+abc1234 Initial commit
+Slip 1 completed
+SLIP 2 – Create project and push to GitHub
+Objective: Create a project, push it to a remote server and display chronological commit history.
+Step 1: Create project
+mkdir Slip2
+cd Slip2
+Step 2: Create file
+notepad project.txt
+Write:
+My DevOps Project
+This is my first GitHub project.
+Save and close.
+Step 3: Initialize Git
+git init
+git branch -M main
+Step 4: Add and commit
+git add .
+git commit -m "First commit"
+Step 5: Create GitHub repository
+Open GitHub.
+- Click New Repository.
+- Name: Slip2
+- Select Public.
+- Leave README unchecked.
+- Click Create Repository.
+Step 6: Connect remote
+Replace USERNAME with your GitHub username.
+git remote add origin https://github.com/USERNAME/Slip2.git
+Check:
+git remote -v
+Expected:
+origin  https://github.com/USERNAME/Slip2.git (fetch)
+origin  https://github.com/USERNAME/Slip2.git (push)
+Step 7: Push
+git push -u origin main
+Expected:
+Enumerating objects: 3
+Counting objects: 100%
+Writing objects: 100%
+[new branch] main -> main
+Step 8: Display history
+git log --oneline --reverse
+Expected:
+abc1234 First commit
+Slip 2 completed
+SLIP 3 – Create branch, merge and display history
+Objective: Create a new branch, make changes, merge into main and display chronological history.
+Step 1: Open project
+cd Slip2
+Step 2: Create branch
+git switch -c feature-branch
+Output:
+Switched to a new branch 'feature-branch'
+Step 3: Create a new file
+notepad feature.txt
+Write:
+This is my feature branch.
+Save and close.
+Step 4: Add and commit
+git add .
+git commit -m "Added feature branch file"
+Step 5: Push feature branch
+git push -u origin feature-branch
+Step 6: Switch to main
+git switch main
+Output:
+Switched to branch 'main'
+Step 7: Merge
+git merge feature-branch
+Output:
+Updating abc1234..def5678
+Fast-forward
+feature.txt | 1 +
+Step 8: Push updated main
+git push origin main
+Step 9: Display commit history
+git log --oneline --graph --all
+Expected:
+* def5678 Added feature branch file
+* abc1234 First commit
+Slip 3 completed
+SLIP 4 – Check status, log, difference and commit
+Objective: Use Git commands to check repository status, view history, see file differences and commit changes.
+Step 1: Create project
+mkdir Slip4
+cd Slip4
+Step 2: Create file
+notepad demo.txt
+Write:
+This is my first Git file.
+Save and close.
+Step 3: Initialize
+git init
+Step 4: Add and commit
+git add .
+git commit -m "First commit"
+Step 5: Check status
+git status
+Output:
+nothing to commit, working tree clean
+Step 6: View log
+git log --oneline
+Output:
+abc1234 First commit
+Step 7: Modify file
+notepad demo.txt
+Add:
+Learning DevOps practical.
+Save and close.
+Step 8: View difference
+git diff
+Output:
++ Learning DevOps practical.
+Step 9: Commit changes
+git add .
+git commit -m "Updated demo file"
+Step 10: Show chronological history
+git log --oneline --reverse
+Output:
+abc1234 First commit
+def5678 Updated demo file
+Slip 4 completed
+SLIP 5 – GitHub: Push, Branch, Merge and Pull
+Objective: Create a project, push to GitHub, create a branch, merge and pull changes.
+
+You can use Slip 2's repository or create a fresh one.
+Commands
+cd Slip2
+Check branch:
+git branch
+Create branch:
+git switch -c new-feature
+Create file:
+notepad new.txt
+Write:
+This is a new feature.
+Save and close.
+
+Add and commit:
+git add .
+git commit -m "Added new feature"
+Push:
+git push -u origin new-feature
+Switch main:
+git switch main
+Merge:
+git merge new-feature
+Push updated main:
+git push origin main
+Pull:
+git pull origin main
+Expected:
+Already up to date.
+Show history:
+git log --oneline --graph --all
+Slip 5 completed
+SLIP 6 – Bitbucket repository using Git
+Objective: Create repository, clone it, add a file, commit, create a branch and push it.
+Step 1: Create repository
+Open Bitbucket.
+
+Create repository:
+Name: DevOpsBitbucket
+Copy the clone URL.
+Step 2: Clone repository
+In CMD:
+cd %USERPROFILE%\Desktop
+git clone https://bitbucket.org/USERNAME/DevOpsBitbucket.git
+Replace the URL with your actual repository URL.
+
+Output:
+Cloning into 'DevOpsBitbucket'...
+Step 3: Enter folder
+cd DevOpsBitbucket
+Step 4: Create file
+notepad example.txt
+Write:
+My Bitbucket practical.
+Save and close.
+Step 5: Add and commit
+git add .
+git commit -m "Added example file"
+Step 6: Create branch
+git switch -c feature
+Step 7: Push branch
+git push -u origin feature
+Expected:
+[new branch] feature -> feature
+Step 8: Create Pull Request
+Go to Bitbucket website:
+1. Select your repository.
+2. Select Pull requests.
+3. Click Create pull request.
+4. Source branch: feature.
+5. Destination branch: main.
+6. Click Create.
+7. Review and click Merge.
+Slip 6 completed
+SLIP 7 – GitLab repository and branch management
+Objective: Create GitLab repository, push project, create branch, merge and display history.
+Step 1: Create repository
+Open GitLab.
+
+Create a blank project named:
+DevOpsGitLab
+Copy HTTPS URL.
+Step 2: Create local project
+mkdir GitLabProject
+cd GitLabProject
+notepad README.md
+Write:
+My GitLab Project
+Learning Git and DevOps.
+Save and close.
+Step 3: Initialize and commit
+git init
+git branch -M main
+git add .
+git commit -m "Initial commit"
+Step 4: Connect GitLab
+git remote add origin https://gitlab.com/USERNAME/DevOpsGitLab.git
+Step 5: Push
+git push -u origin main
+Step 6: Create branch
+git switch -c development
+Step 7: Create file
+notepad newfile.txt
+Write:
+GitLab development branch.
+Save and close.
+Step 8: Commit and push
+git add .
+git commit -m "Added development file"
+git push -u origin development
+Step 9: Merge using website
+Open GitLab:
+1. Go to Merge Requests.
+2. Click New Merge Request.
+3. Source: development.
+4. Target: main.
+5. Create and merge the request.
+Step 10: Pull changes
+git switch main
+git pull origin main
+Step 11: History
+git log --oneline --graph --all
+Slip 7 completed
+Important: For GitHub, GitLab and Bitbucket, authentication may ask you to sign in through a browser or configure a personal access token. Do not enter your account password directly as a Git HTTPS password.
+PART 2 – PRACTICALS THAT NEED MORE SOFTWARE
+Your remaining slips are Maven, Docker and Jenkins.
+
+These commands are included so you can prepare them too, but they cannot produce successful build/container/deployment output until you install and configure the required software.
+SLIP 8 – Maven: Compile, Test and Generate JAR
+Requires Java JDK + Maven
+Step 1. Check installation
+java -version
+mvn -version
+Step 2. Create project
+mkdir MavenSlip
+cd MavenSlip
+Create directories:
+mkdir src
+mkdir src\main
+mkdir src\main\java
+mkdir src\main\java\com
+mkdir src\main\java\com\example
+mkdir src\test
+mkdir src\test\java
+mkdir src\test\java\com
+mkdir src\test\java\com\example
+Step 3. Create POM file
+notepad pom.xml
+Paste:
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+ https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+ <modelVersion>4.0.0</modelVersion>
+ <groupId>com.example</groupId>
+ <artifactId>maven-demo</artifactId>
+ <version>1.0</version>
+
+ <properties>
+  <maven.compiler.source>17</maven.compiler.source>
+  <maven.compiler.target>17</maven.compiler.target>
+  <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+ </properties>
+
+ <dependencies>
+  <dependency>
+   <groupId>junit</groupId>
+   <artifactId>junit</artifactId>
+   <version>4.13.2</version>
+   <scope>test</scope>
+  </dependency>
+ </dependencies>
+
+</project>
+
+Save and close.
+Step 4. Create Java file
+notepad src\main\java\com\example\App.java
+Code:
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello Maven");
+        System.out.println("Welcome to DevOps");
+    }
+}
+Save and close.
+Step 5. Create test file
+notepad src\test\java\com\example\AppTest.java
+Code:
+package com.example;
+
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class AppTest {
+    @Test
+    public void testAddition() {
+        assertEquals(10, 5 + 5);
+    }
+}
+Save and close.
+Step 6. Compile
+mvn compile
+Expected:
+[INFO] BUILD SUCCESS
+Step 7. Test
+mvn test
+Expected:
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+Step 8. Package
+mvn package
+Expected:
+Building jar: target\maven-demo-1.0.jar
+BUILD SUCCESS
+Check:
+dir target
+Expected:
+maven-demo-1.0.jar
+Maven slip completed after installation
+SLIP 9 – Docker: HTML Application and Containerization
+Requires Docker Desktop
+Step 1. Check Docker
+docker --version
+docker info
+Step 2. Create project
+mkdir DockerSlip
+cd DockerSlip
+Step 3. Create HTML
+notepad index.html
+Code:
+<html>
+<body>
+<h1>Hello World</h1>
+<p>My First Docker Application</p>
+</body>
+</html>
+Save and close.
+Step 4. Create Dockerfile
+notepad Dockerfile
+Code:
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+Save and close.
+
+Check:
+dir
+You must see:
+Dockerfile
+index.html
+Step 5. Build image
+docker build -t mywebapp .
+Expected:
+Successfully tagged mywebapp:latest
+Step 6. Display images
+docker images
+Expected:
+REPOSITORY
+mywebapp
+nginx
+Step 7. Run container
+docker run -d -p 8080:80 --name mycontainer mywebapp
+Expected:
+a1b2c3d4e5f6...
+Step 8. Check container
+docker ps
+Expected:
+CONTAINER ID   IMAGE      PORTS
+a1b2c3d4       mywebapp   0.0.0.0:8080->80/tcp
+Step 9. Test website
+curl http://localhost:8080
+Expected:
+<h1>Hello World</h1>
+<p>My First Docker Application</p>
+Step 10. Stop and remove
+docker stop mycontainer
+docker rm mycontainer
+Docker slip completed after installation
+PART 3 – JENKINS PRACTICALS
+SLIP 10 – Jenkins CI using Git
+Requires Jenkins + Git
+Objective: Integrate Jenkins with GitHub and automatically build a project.
+Step 1. Install Jenkins
+Download:
+Jenkins for WindowsInstall using the Windows installer.
+
+Open CMD as Administrator:
+net start jenkins
+Expected:
+The Jenkins service was started successfully.
+Open browser:
+Jenkins DashboardComplete initial setup and install suggested plugins.
+Step 2. Create project
+mkdir JenkinsSlip
+cd JenkinsSlip
+notepad index.html
+Write:
+<html>
+<body>
+<h1>Hello Jenkins</h1>
+<p>My First CI Project</p>
+</body>
+</html>
+Save and close.
+Step 3. Push project to GitHub
+Create an empty GitHub repository called JenkinsSlip.
+
+Run:
+git init
+git add .
+git commit -m "Initial Jenkins project"
+git branch -M main
+git remote add origin https://github.com/USERNAME/JenkinsSlip.git
+git push -u origin main
+Step 4. Create Jenkins job
+1. Open Jenkins.
+2. Click New Item.
+3. Enter MyFirstJob.
+4. Select Freestyle project.
+5. Click OK.
+6. Select Git under Source Code Management.
+7. Enter GitHub repository URL.
+8. Set branch to */main.
+Step 5. Configure build command
+Select Build Steps → Execute Windows batch command.
+
+Write:
+echo Starting Jenkins Build
+echo Checking project files
+dir
+echo Build Successful
+Click Save.
+Step 6. Run job
+Click Build Now.
+
+Click the build number → Console Output.
+
+Expected:
+Started by user
+Building in workspace
+Starting Jenkins Build
+Checking project files
+Build Successful
+Finished: SUCCESS
+Jenkins CI completed
+SLIP 11 – Create CI using Webhook and deploy using Jenkins
+Objective: Automatically trigger Jenkins whenever GitHub receives a code push.
+Step 1. Configure Jenkins job
+Open Jenkins → Your Job → Configure.
+
+Under Build Triggers, select:
+GitHub hook trigger for GITScm polling
+Save.
+Step 2. Configure GitHub webhook
+Open your GitHub repository.
+
+Go to:
+
+Settings → Webhooks → Add webhook.
+
+Enter:
+Setting	Value
+Payload URL	Your public Jenkins URL + /github-webhook/
+Content type	application/json
+Events	Just the push event
+Click Add webhook.
+
+Remember: A local Jenkins URL such as localhost:8080 cannot be reached by GitHub's servers. You need a securely configured public HTTPS endpoint.
+Step 3. Add Windows batch build command
+In Jenkins → Configure → Build Steps → Execute Windows batch command:
+echo Webhook received
+echo Starting automatic build
+dir
+echo Build successful
+Save.
+Step 4. Make project changes
+Open CMD:
+cd JenkinsSlip
+notepad index.html
+Add:
+<h2>Webhook Testing</h2>
+Save.
+Step 5. Push changes
+git add .
+git commit -m "Webhook testing"
+git push origin main
+Expected Jenkins Console Output when webhook works:
+Started by GitHub push
+Building project
+Webhook received
+Starting automatic build
+Build successful
+Finished: SUCCESS
+SLIP 12 – Deploy website using Jenkins and IIS
+Objective: Deploy a web application to a local HTTP server using Jenkins.
+
+This uses IIS, which is a Windows web server.
+Step 1. Enable IIS
+Open Windows Search.
+
+Search:
+
+Turn Windows features on or off
+
+Select:
+- Internet Information Services
+- World Wide Web Services
+Click OK and wait for installation.
+Step 2. Check IIS folder
+Open CMD:
+dir C:\inetpub\wwwroot
+Step 3. Create Jenkins deployment command
+In Jenkins → Configure → Build Steps → Execute Windows batch command:
+echo Starting Deployment
+
+copy /Y index.html C:\inetpub\wwwroot\index.html
+
+echo Deployment completed
+The Jenkins service account must have write permission to that folder.
+Step 4. Run Build Now
+Expected:
+Starting Deployment
+1 file(s) copied.
+Deployment completed
+Finished: SUCCESS 
